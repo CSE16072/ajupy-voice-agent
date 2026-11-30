@@ -97,10 +97,39 @@
 
         #transcript {
             width: 100%;
+            max-height: 260px;
+            overflow-y: auto;
             color: #d7e3f8;
             font-size: 16px;
             line-height: 1.6;
+            text-align: left;
             overflow-wrap: anywhere;
+            margin-top: 10px;
+        }
+
+        .transcript-entry {
+            padding: 12px 14px;
+            margin: 10px 0;
+            border-radius: 12px;
+            white-space: pre-wrap;
+        }
+
+        .user-entry {
+            background: #263b55;
+        }
+
+        .assistant-entry {
+            background: #173f3a;
+        }
+
+        .transcript-label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #9fb8d8;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         @media (max-width: 500px) {
@@ -149,7 +178,9 @@
 
         <p id="message">AJUPY is ready!</p>
 
-        <div id="transcript"></div>
+        <div id="transcript" aria-live="polite">
+            <p style="color:#9fb8d8;">Your conversation will appear here.</p>
+        </div>
 
     </div>
 
@@ -168,6 +199,38 @@
         const statusElement = document.getElementById("status");
         const messageElement = document.getElementById("message");
         const transcriptElement = document.getElementById("transcript");
+
+        let currentAssistantEntry = null;
+
+        function addTranscriptEntry(label, text, className) {
+            if (!text) return null;
+
+            const entry = document.createElement("div");
+            entry.className = "transcript-entry " + className;
+
+            const heading = document.createElement("span");
+            heading.className = "transcript-label";
+            heading.textContent = label;
+
+            const content = document.createElement("span");
+            content.textContent = text;
+
+            entry.appendChild(heading);
+            entry.appendChild(content);
+
+            // Remove the initial placeholder when the first message arrives.
+            if (
+                transcriptElement.children.length === 1 &&
+                transcriptElement.firstElementChild.tagName === "P"
+            ) {
+                transcriptElement.innerHTML = "";
+            }
+
+            transcriptElement.appendChild(entry);
+            transcriptElement.scrollTop = transcriptElement.scrollHeight;
+
+            return content;
+        }
 
         const startButton = document.getElementById("startButton");
         const stopButton = document.getElementById("stopButton");
@@ -197,6 +260,7 @@
                 await audioContext.resume();
 
                 nextPlaybackTime = audioContext.currentTime;
+                currentAssistantEntry = null;
 
                 // Automatically select the correct WebSocket protocol.
                 // Local HTTP uses ws:// and deployed HTTPS uses wss://.
@@ -235,9 +299,37 @@
 
                             messageElement.textContent = data.message;
 
+                        } else if (data.type === "user_transcript") {
+
+                            addTranscriptEntry(
+                                "You",
+                                data.text,
+                                "user-entry"
+                            );
+
+                            messageElement.textContent = "AJUPY is responding...";
+
+                        } else if (data.type === "assistant_transcript") {
+
+                            // Gemini may send the spoken answer in several
+                            // transcription chunks. Append them to one bubble.
+                            if (!currentAssistantEntry) {
+                                currentAssistantEntry = addTranscriptEntry(
+                                    "AJUPY",
+                                    data.text,
+                                    "assistant-entry"
+                                );
+                            } else {
+                                currentAssistantEntry.textContent += data.text;
+                                transcriptElement.scrollTop =
+                                    transcriptElement.scrollHeight;
+                            }
+
                         } else if (data.type === "turn_complete") {
 
                             console.log("AJUPY completed its response.");
+                            currentAssistantEntry = null;
+                            messageElement.textContent = "AJUPY is listening...";
 
                         } else if (data.type === "error") {
 

@@ -1,4 +1,3 @@
-
 import asyncio
 import traceback
 from pathlib import Path
@@ -10,7 +9,6 @@ from google import genai
 from google.genai import types
 
 from config import GEMINI_API_KEY
-
 
 
 # --------------------------------------------------
@@ -54,13 +52,16 @@ async def user_interface():
 async def websocket_endpoint(websocket: WebSocket):
 
     await websocket.accept()
-
     print("\nBrowser connected to AJUPY")
 
     try:
-
         live_config = types.LiveConnectConfig(
+            # Keep audio as the response so the assistant continues speaking.
             response_modalities=["AUDIO"],
+
+            # Ask Gemini Live to also provide a text transcription
+            # of the audio it generates.
+            output_audio_transcription=types.AudioTranscriptionConfig(),
 
             speech_config=types.SpeechConfig(
                 voice_config=types.VoiceConfig(
@@ -95,7 +96,6 @@ async def websocket_endpoint(websocket: WebSocket):
                         silence_duration_ms=500
                     )
                 ),
-
                 activity_handling=(
                     types.ActivityHandling.START_OF_ACTIVITY_INTERRUPTS
                 )
@@ -110,19 +110,17 @@ async def websocket_endpoint(websocket: WebSocket):
 
             print("Connected to Gemini Live successfully")
             print("Automatic voice detection is enabled")
+            print("Audio response transcription is enabled")
 
             # ------------------------------------------
             # BROWSER MICROPHONE -> GEMINI
             # ------------------------------------------
 
             async def receive_from_browser():
-
                 chunk_count = 0
-
                 print("Browser audio receiver started")
 
                 while True:
-
                     audio_data = await websocket.receive_bytes()
 
                     if not audio_data:
@@ -145,23 +143,18 @@ async def websocket_endpoint(websocket: WebSocket):
                     )
 
             # ------------------------------------------
-            # GEMINI -> BROWSER AUDIO
+            # GEMINI -> BROWSER (TEXT + AUDIO)
             # ------------------------------------------
 
             async def receive_from_gemini():
-
-                print("Gemini audio receiver started")
+                print("Gemini audio/text receiver started")
 
                 audio_chunk_count = 0
                 turn_count = 0
 
-                # IMPORTANT:
-                # The SDK receive() iterator ends after one turn.
-                # Re-enter it to receive the next turn using
-                # the SAME Gemini session.
-
+                # The SDK receive iterator ends after a turn.
+                # Re-enter it while retaining the same Live session.
                 while True:
-
                     print("Waiting for Gemini response...")
 
                     async for message in session.receive():
@@ -171,9 +164,8 @@ async def websocket_endpoint(websocket: WebSocket):
 
                         server_content = message.server_content
 
-                        # Recognized user speech
+                        # Recognized user speech: show it in the browser.
                         if server_content.input_transcription:
-
                             recognized_text = (
                                 server_content.input_transcription.text
                             )
@@ -181,28 +173,42 @@ async def websocket_endpoint(websocket: WebSocket):
                             if recognized_text:
                                 print("USER SAID:", recognized_text)
 
-                        # Gemini audio response
+                                await websocket.send_json({
+                                    "type": "user_transcript",
+                                    "text": recognized_text
+                                })
+
+                        # Transcription of Gemini's spoken answer.
+                        # These may arrive in multiple text chunks.
+                        if server_content.output_transcription:
+                            assistant_text = (
+                                server_content.output_transcription.text
+                            )
+
+                            if assistant_text:
+                                print("AJUPY TEXT:", assistant_text)
+
+                                await websocket.send_json({
+                                    "type": "assistant_transcript",
+                                    "text": assistant_text
+                                })
+
+                        # Gemini audio response.
                         model_turn = server_content.model_turn
 
                         if model_turn:
-
                             for part in model_turn.parts:
-
                                 if (
                                     part.inline_data
                                     and part.inline_data.data
                                 ):
-
                                     audio_output = part.inline_data.data
 
                                     if len(audio_output) <= 2:
                                         continue
 
                                     audio_chunk_count += 1
-
-                                    await websocket.send_bytes(
-                                        audio_output
-                                    )
+                                    await websocket.send_bytes(audio_output)
 
                                     if audio_chunk_count % 20 == 0:
                                         print(
@@ -210,14 +216,12 @@ async def websocket_endpoint(websocket: WebSocket):
                                             audio_chunk_count
                                         )
 
-                        # End of one Gemini response
+                        # End of one Gemini response.
                         if server_content.turn_complete:
-
                             turn_count += 1
 
                             print(
-                                "Gemini response completed.",
-                                "Turn:",
+                                "Gemini response completed. Turn:",
                                 turn_count
                             )
 
@@ -225,14 +229,10 @@ async def websocket_endpoint(websocket: WebSocket):
                                 "type": "turn_complete"
                             })
 
-                    # The iterator ended after this turn.
-                    # Do not close the session. Listen again.
-
                     print(
                         "Gemini finished one receive cycle. "
                         "Listening for the next turn..."
                     )
-
                     await asyncio.sleep(0)
 
             # ------------------------------------------
@@ -254,7 +254,6 @@ async def websocket_endpoint(websocket: WebSocket):
             tasks = [browser_task, gemini_task]
 
             try:
-
                 done, pending = await asyncio.wait(
                     tasks,
                     return_when=asyncio.FIRST_COMPLETED
@@ -263,29 +262,21 @@ async def websocket_endpoint(websocket: WebSocket):
                 print("One conversation task ended.")
 
                 for task in done:
-
                     print("Finished task:", task.get_name())
 
                     try:
                         task.result()
-
                         print(
                             "Task completed normally:",
                             task.get_name()
                         )
-
                     except Exception as error:
-
                         print(
                             "TASK ERROR:",
                             task.get_name(),
                             repr(error)
                         )
-
                         traceback.print_exc()
-
-                # Cancel the other task only when the
-                # browser disconnects or an error occurs.
 
                 for task in pending:
                     task.cancel()
@@ -296,21 +287,25 @@ async def websocket_endpoint(websocket: WebSocket):
                 )
 
             except Exception as error:
-
                 print("TASK MANAGEMENT ERROR:", repr(error))
                 traceback.print_exc()
-
                 raise
 
     except WebSocketDisconnect:
-
         print("Browser disconnected from AJUPY")
 
     except Exception as error:
-
         print("\nAJUPY SERVER ERROR:", repr(error))
         traceback.print_exc()
 
-    finally:
+        # Try to show a readable error in the browser.
+        try:
+            await websocket.send_json({
+                "type": "error",
+                "message": str(error)
+            })
+        except Exception:
+            pass
 
+    finally:
         print("AJUPY WebSocket session ended\n")
