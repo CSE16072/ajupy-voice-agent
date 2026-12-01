@@ -13,6 +13,8 @@ from google import genai
 from google.genai import types
 
 from config import GEMINI_API_KEY
+from twilio_voice import create_twilio_router
+from twilio_outbound import router as outbound_router
 
 
 # --------------------------------------------------
@@ -30,7 +32,14 @@ client = genai.Client(
     api_key=GEMINI_API_KEY,
     http_options=types.HttpOptions(api_version="v1beta")
 )
-
+app.include_router(
+    create_twilio_router(
+        client,
+        MODEL,
+        get_voice_knowledge_prompt
+    )
+)
+app.include_router(outbound_router)
 
 # --------------------------------------------------
 # WEB PAGE ROUTES

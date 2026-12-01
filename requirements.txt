@@ -6,3 +6,4 @@ faster-whisper
 gTTS
 fastapi
 uvicorn[standard]
+twilio
