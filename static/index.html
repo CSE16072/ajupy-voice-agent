@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AJUPY AI - Real-Time Voice Assistant</title>
+    <title>AJUPY AI - Chat & Voice Assistant</title>
 
     <style>
         * {
@@ -149,6 +149,198 @@
                 padding: 16px 25px;
             }
         }
+
+        .container {
+            width: 960px;
+            max-width: 94%;
+            min-height: 0;
+            padding: 34px 30px;
+            align-items: stretch;
+            text-align: left;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .brand-header h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .brand-header p {
+            color: #b8c8e4;
+            font-size: 15px;
+        }
+
+        .mode-switch {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 8px 0 26px;
+        }
+
+        .mode-switch button {
+            padding: 12px 24px;
+            font-size: 15px;
+            color: #d7e3f8;
+            background: #263b55;
+        }
+
+        .mode-switch button.active {
+            background: #278675;
+            color: #ffffff;
+        }
+
+        #voicePanel {
+            text-align: center;
+        }
+
+        #voicePanel h2, #chatPanel h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        #chatPanel {
+            display: none;
+            width: 100%;
+        }
+
+        .chat-intro {
+            color: #b8c8e4;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        #chatMessages {
+            height: 390px;
+            overflow-y: auto;
+            background: #142236;
+            border: 1px solid #34465e;
+            border-radius: 15px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .chat-bubble {
+            max-width: 86%;
+            padding: 12px 15px;
+            border-radius: 14px;
+            margin: 10px 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        .chat-bubble.user {
+            margin-left: auto;
+            background: #285a72;
+        }
+
+        .chat-bubble.assistant {
+            margin-right: auto;
+            background: #21473f;
+        }
+
+        .chat-bubble .chat-label {
+            display: block;
+            color: #b8c8e4;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .chat-sources {
+            margin-top: 9px;
+            font-size: 12px;
+        }
+
+        .chat-sources a {
+            color: #9ed8ff;
+            display: inline-block;
+            margin: 4px 10px 0 0;
+        }
+
+        .chat-compose {
+            display: flex;
+            gap: 10px;
+        }
+
+        #chatInput {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid #536781;
+            border-radius: 12px;
+            padding: 14px;
+            background: #142236;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        #chatInput:focus {
+            border-color: #58b6a3;
+        }
+
+        #sendChatButton {
+            background: #278675;
+            color: white;
+            padding: 13px 22px;
+            font-size: 15px;
+        }
+
+        #clearChatButton {
+            background: transparent;
+            color: #b8c8e4;
+            border: 1px solid #536781;
+            padding: 9px 15px;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        #chatStatus {
+            min-height: 20px;
+            color: #ffbd45;
+            font-size: 13px;
+            margin: 10px 2px 0;
+        }
+
+        .chat-note {
+            color: #91a7c3;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                max-width: 100%;
+                width: 100%;
+                min-height: 100vh;
+                border-radius: 0;
+                padding: 25px 16px;
+            }
+
+            .brand-header h1 {
+                font-size: 30px;
+            }
+
+            #chatMessages {
+                height: 52vh;
+            }
+
+            .chat-compose {
+                flex-direction: column;
+            }
+
+            #sendChatButton {
+                width: 100%;
+            }
+        }
+
     </style>
 </head>
 
@@ -156,35 +348,180 @@
 
     <div class="container">
 
-        <h1>AJUPY AI</h1>
-
-        <p class="subtitle">Your Real-Time AI Voice Assistant</p>
-
-        <div class="microphone">🎙️</div>
-
-        <p id="status">AJUPY is ready!</p>
-
-        <div class="buttons">
-
-            <button id="startButton" onclick="startConversation()">
-                Start Conversation
-            </button>
-
-            <button id="stopButton" onclick="stopConversation()" disabled>
-                Stop
-            </button>
-
+        <div class="brand-header">
+            <h1>AJUPY AI</h1>
+            <p>Your AI assistant for AJUPY services, solutions and enquiries</p>
         </div>
 
-        <p id="message">AJUPY is ready!</p>
-
-        <div id="transcript" aria-live="polite">
-            <p style="color:#9fb8d8;">Your conversation will appear here.</p>
+        <div class="mode-switch">
+            <button id="chatTab" class="active" onclick="switchMode('chat')">💬 Chat with AJUPY</button>
+            <button id="voiceTab" onclick="switchMode('voice')">🎙️ Voice assistant</button>
         </div>
+
+        <section id="chatPanel">
+            <h2>How can we help you?</h2>
+            <p class="chat-intro">Ask about AJUPY AI services, solutions, industries and the plans published on our website.</p>
+
+            <div id="chatMessages" aria-live="polite">
+                <div class="chat-bubble assistant">
+                    <span class="chat-label">AJUPY AI</span>
+                    Hello! Welcome to AJUPY AI. I can help you explore our AI services, solutions and published plans. What would you like to know?
+                </div>
+            </div>
+
+            <form id="chatForm" class="chat-compose">
+                <input id="chatInput" type="text" maxlength="2000"
+                       placeholder="Ask a question about AJUPY..." autocomplete="off" required>
+                <button id="sendChatButton" type="submit">Send</button>
+            </form>
+            <p id="chatStatus" aria-live="polite"></p>
+            <button id="clearChatButton" type="button" onclick="clearChat()">Clear chat</button>
+            <p class="chat-note">AJUPY AI answers using information currently available in its website knowledge base. For a confirmed quote or details not listed here, contact info@ajupy.com.</p>
+        </section>
+
+        <section id="voicePanel">
+            <h2>Real-Time Voice Assistant</h2>
+            <p class="subtitle">Speak naturally with AJUPY AI</p>
+
+            <div class="microphone">🎙️</div>
+
+            <p id="status">AJUPY is ready!</p>
+
+            <div class="buttons">
+                <button id="startButton" onclick="startConversation()">
+                    Start Conversation
+                </button>
+                <button id="stopButton" onclick="stopConversation()" disabled>
+                    Stop
+                </button>
+            </div>
+
+            <p id="message">AJUPY is ready!</p>
+
+            <div id="transcript" aria-live="polite">
+                <p style="color:#9fb8d8;">Your voice conversation will appear here.</p>
+            </div>
+        </section>
 
     </div>
 
     <script>
+
+        // Chat and voice use the same AJUPY website knowledge base.
+        const chatTab = document.getElementById("chatTab");
+        const voiceTab = document.getElementById("voiceTab");
+        const chatPanel = document.getElementById("chatPanel");
+        const voicePanel = document.getElementById("voicePanel");
+        const chatForm = document.getElementById("chatForm");
+        const chatInput = document.getElementById("chatInput");
+        const chatMessages = document.getElementById("chatMessages");
+        const chatStatus = document.getElementById("chatStatus");
+        const sendChatButton = document.getElementById("sendChatButton");
+
+        let chatHistory = [];
+
+        function switchMode(mode) {
+            const showChat = mode === "chat";
+            chatPanel.style.display = showChat ? "block" : "none";
+            voicePanel.style.display = showChat ? "none" : "block";
+            chatTab.classList.toggle("active", showChat);
+            voiceTab.classList.toggle("active", !showChat);
+        }
+
+        function addChatBubble(role, text, sources = []) {
+            const bubble = document.createElement("div");
+            bubble.className = "chat-bubble " + role;
+
+            const label = document.createElement("span");
+            label.className = "chat-label";
+            label.textContent = role === "user" ? "You" : "AJUPY AI";
+
+            const content = document.createElement("div");
+            content.textContent = text;
+
+            bubble.appendChild(label);
+            bubble.appendChild(content);
+
+            if (role === "assistant" && Array.isArray(sources) && sources.length) {
+                const sourceBox = document.createElement("div");
+                sourceBox.className = "chat-sources";
+                const sourceLabel = document.createElement("span");
+                sourceLabel.textContent = "Website references: ";
+                sourceBox.appendChild(sourceLabel);
+
+                sources.forEach((source, index) => {
+                    if (!source.url || !source.url.startsWith("https://ajupy.com/")) return;
+                    const link = document.createElement("a");
+                    link.href = source.url;
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                    link.textContent = source.title || `Source ${index + 1}`;
+                    sourceBox.appendChild(link);
+                });
+                bubble.appendChild(sourceBox);
+            }
+
+            chatMessages.appendChild(bubble);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        chatForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            addChatBubble("user", message);
+            chatHistory.push({ role: "user", content: message });
+            chatInput.value = "";
+            chatInput.focus();
+
+            sendChatButton.disabled = true;
+            chatInput.disabled = true;
+            chatStatus.textContent = "AJUPY is thinking...";
+
+            try {
+                const response = await fetch("/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        message: message,
+                        history: chatHistory.slice(-8, -1)
+                    })
+                });
+
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.detail || "The chat request could not be completed.");
+                }
+
+                const answer = data.answer || "Sorry, I could not prepare an answer.";
+                addChatBubble("assistant", answer, data.sources || []);
+                chatHistory.push({ role: "assistant", content: answer });
+                chatHistory = chatHistory.slice(-12);
+                chatStatus.textContent = "";
+            } catch (error) {
+                console.error("AJUPY chat error:", error);
+                const errorText = "I couldn't connect to the chat service. Please try again.";
+                addChatBubble("assistant", errorText);
+                chatHistory.push({ role: "assistant", content: errorText });
+                chatStatus.textContent = "Connection issue. Please try again.";
+            } finally {
+                sendChatButton.disabled = false;
+                chatInput.disabled = false;
+            }
+        });
+
+        function clearChat() {
+            chatHistory = [];
+            chatMessages.innerHTML = "";
+            addChatBubble(
+                "assistant",
+                "Hello! Welcome to AJUPY AI. I can help you explore our AI services, solutions and published plans. What would you like to know?"
+            );
+            chatStatus.textContent = "";
+            chatInput.focus();
+        }
+
 
         let websocket = null;
         let audioContext = null;

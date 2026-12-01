@@ -1,0 +1,237 @@
+{
+  "company": {
+    "name": "AJUPY AI",
+    "website": "https://ajupy.com/",
+    "positioning": "AJUPY AI describes itself as a strategic partner for enterprise AI and data solutions, delivering strategy, AI, design and engineering.",
+    "description": "AJUPY AI provides Generative AI, Agentic AI, Enterprise AI Solutions, AI Automation, AI Agents, AI SaaS Development and custom AI services for businesses.",
+    "founder": "Om Prakash Chaudhary",
+    "founded": "July 16, 2025 (as stated on the About page)",
+    "tagline": "Transforming Business with Intelligent AI.",
+    "contact_email": "info@ajupy.com",
+    "contact_phone": "+91 62034 95282",
+    "locations_as_published": "Samastipur, Bihar; Co-Amer, Jaipur, Rajasthan (wording on the pricing page; verify exact office address before quoting)."
+  },
+  "industries": [
+    "Manufacturing",
+    "Retail and E-commerce",
+    "Education",
+    "Fashion and Design",
+    "Real Estate",
+    "Healthcare",
+    "Marketing and Advertising",
+    "Finance and Business Services",
+    "Startups and Enterprises",
+    "Mining and Natural Resources",
+    "Sustainability and Environmental Solutions",
+    "Power, Utilities and Energy",
+    "Oil and Gas",
+    "Banking and Financial Services",
+    "Communications, Media and Entertainment"
+  ],
+  "services": [
+    {
+      "name": "AI Agent Development & Agentic Automation",
+      "description": "Build intelligent AI agents that understand goals, use approved tools and complete multi-step business workflows. Examples include business-operation agents, multi-agent orchestration, CRM/ERP/email/sales/operations automation, research agents, customer-support agents and sales/marketing agents.",
+      "ideal_for": "Enterprises, startups, agencies and e-commerce",
+      "source": "https://ajupy.com/"
+    },
+    {
+      "name": "AI Voice Agents & Conversational AI",
+      "description": "Voice assistants for customer conversations, lead qualification and appointment workflows. The homepage lists inbound and outbound AI calling, lead qualification, appointment booking, customer support and multilingual assistants.",
+      "ideal_for": "Sales teams, service businesses and contact centres",
+      "source": "https://ajupy.com/"
+    },
+    {
+      "name": "Enterprise AI Chatbots & RAG Systems",
+      "description": "AI assistants grounded in approved company information. The homepage lists website, PDF and document knowledge assistants, internal employee helpdesks, customer support and product recommendation bots.",
+      "ideal_for": "Enterprises, education, retail and service companies",
+      "source": "https://ajupy.com/"
+    },
+    {
+      "name": "AI Business Process Automation",
+      "description": "Connect AI with software and processes to reduce repetitive work. Examples include invoice and data processing, reports, alerts, notifications, CRM, marketing and operations integrations.",
+      "ideal_for": "SMBs, enterprises and operations teams",
+      "source": "https://ajupy.com/"
+    },
+    {
+      "name": "AI Computer Vision & Image Intelligence",
+      "description": "Visual information extraction and analysis for images and video, including object detection, image classification, industrial quality inspection, visual product recognition and tracking.",
+      "ideal_for": "Manufacturing, logistics, retail and product teams",
+      "source": "https://ajupy.com/"
+    },
+    {
+      "name": "Generative AI Image & Video Solutions",
+      "description": "AI-powered visual workflows for product imagery, fashion, advertising and product visualization, including AI product photography, virtual try-on, creative generation and advertising visuals.",
+      "ideal_for": "Fashion, retail, e-commerce and advertising",
+      "source": "https://ajupy.com/"
+    },
+    {
+      "name": "AI Data Analytics & Predictive Intelligence",
+      "description": "Turn business data into forecasts, insights and decision-support dashboards. Examples include sales and demand forecasting, customer churn and behaviour analysis, and AI-powered reporting dashboards.",
+      "ideal_for": "Retail, finance, manufacturing and leadership teams",
+      "source": "https://ajupy.com/"
+    },
+    {
+      "name": "AI Cybersecurity & Threat Detection",
+      "description": "Listed as a solution category on the AJUPY About page navigation. The specific products, threat coverage, certifications and service scope are not described in the reviewed page content; confirm details with AJUPY before making specific claims.",
+      "source": "https://ajupy.com/about/"
+    },
+    {
+      "name": "LLM Engineering, Fine-Tuning & MLOps",
+      "description": "Listed as a solution category on the AJUPY About page navigation. The exact scope, supported models and delivery details should be confirmed with AJUPY before making specific claims.",
+      "source": "https://ajupy.com/about/"
+    },
+    {
+      "name": "Custom AI SaaS Product Development",
+      "description": "Listed as a solution category on the AJUPY About page navigation. The pricing page also lists AI SaaS platform development, AI web/mobile applications, APIs and enterprise integrations under custom AI development.",
+      "source": "https://ajupy.com/about/"
+    },
+    {
+      "name": "Healthcare AI Solutions",
+      "description": "The homepage describes healthcare administrative automation, patient scheduling and support assistants, clinical document assistance and image-analysis workflows, with appropriate professional oversight.",
+      "ideal_for": "Healthcare providers and health technology teams",
+      "source": "https://ajupy.com/"
+    },
+    {
+      "name": "AI Marketing & Advertising Automation",
+      "description": "Listed as a solution category on the AJUPY About page navigation. The services page discusses marketing content preparation, campaign workflow automation, marketing research/reporting, lead categorization and content scheduling integrations where supported.",
+      "source": "https://ajupy.com/about/"
+    },
+    {
+      "name": "AI Document Processing & OCR",
+      "description": "Extract, classify and validate information from business documents. Examples include invoice and receipt extraction, contract/document analysis, classification, data entry and verification.",
+      "ideal_for": "Finance, legal, logistics and administration",
+      "source": "https://ajupy.com/"
+    },
+    {
+      "name": "AI Recommendation Systems",
+      "description": "Personalized product and content recommendations, product matching and discovery, and customer-behaviour-based personalization.",
+      "ideal_for": "E-commerce, marketplaces and media platforms",
+      "source": "https://ajupy.com/"
+    },
+    {
+      "name": "AI Consulting, Integration & Governance",
+      "description": "Identify AI opportunities and build practical adoption/integration roadmaps. The homepage lists AI strategy, implementation roadmaps, software/API integration, AI risk, governance and employee enablement.",
+      "ideal_for": "Leadership teams, SMEs and enterprises",
+      "source": "https://ajupy.com/"
+    }
+  ],
+  "generative_ai": "The services page describes generative AI for text, images, designs, code, marketing materials and digital content. It also lists RAG, knowledge-base question answering, document retrieval and summarization, and AI model integration.",
+  "agentic_ai": "The services page describes agents that understand objectives, plan tasks, use approved tools, interact with applications and execute multi-step tasks with appropriate human supervision. Important actions can include approval steps, permissions, validation, activity logs and exception handling.",
+  "pricing_as_published": [
+    {
+      "name": "Starter AI Plan",
+      "price": "₹4,999 / Month",
+      "includes": "Generative AI access, AI chat assistant, content generation, blog/email/social content, basic automation and standard support."
+    },
+    {
+      "name": "Professional AI Plan",
+      "price": "₹19,999 / Month",
+      "includes": "Starter features plus agentic AI, workflow automation, AI chatbots, website AI assistant, WhatsApp bot, image generation, presentation generation, analytics dashboard and priority support."
+    },
+    {
+      "name": "Business AI Plan",
+      "price": "₹49,999 / Month",
+      "includes": "Professional features plus custom agents, CRM and knowledge-base integration, lead management, sales/marketing/HR automation, BI dashboard and multi-user access."
+    },
+    {
+      "name": "Enterprise AI Plan",
+      "price": "₹1,49,999 / Month",
+      "includes": "Business features plus enterprise platform, autonomous agents, multi-agent systems, department assistants, enterprise automation, custom integrations, account manager and security/compliance."
+    },
+    {
+      "name": "Custom AI Development",
+      "price": "Starting from ₹99,999",
+      "includes": "Custom AI software, SaaS platforms, agents, mobile/web apps, APIs, enterprise integrations and product development."
+    },
+    {
+      "name": "AI Chatbot & Virtual Assistant",
+      "price": "Starting from ₹24,999",
+      "includes": "Website chatbot, WhatsApp bot, lead generation bot, customer support bot, knowledge-base and CRM integration."
+    },
+    {
+      "name": "AI Automation Services",
+      "price": "Starting from ₹39,999",
+      "includes": "Customer support, sales, marketing, HR, reporting, email and workflow automation."
+    },
+    {
+      "name": "AI Consulting Services",
+      "price": "₹9,999 / Session",
+      "includes": "AI strategy, digital transformation, implementation roadmap, technology assessment and business process analysis."
+    },
+    {
+      "name": "Enterprise AI Agent Development",
+      "price": "Starting from ₹1,99,999",
+      "includes": "Autonomous agents, multi-agent systems, business workflow, research, sales and customer-service agents."
+    },
+    {
+      "name": "White Label AI SaaS Platform",
+      "price": "Starting from ₹4,99,999",
+      "includes": "White-label dashboard, subscription and user management, AI APIs, payment gateway integration and custom branding."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is AJUPY AI?",
+      "a": "AJUPY AI is an artificial intelligence company providing Generative AI, Agentic AI, Enterprise AI Solutions, AI Automation, AI Agents, AI SaaS Platforms and custom AI development services for businesses."
+    },
+    {
+      "q": "What are Generative AI solutions?",
+      "a": "They use AI models to create text, images, code, documents, reports, marketing content and business insights."
+    },
+    {
+      "q": "What are Agentic AI solutions?",
+      "a": "Agentic AI systems can perform tasks, make decisions, analyze data, automate workflows and execute business processes, with autonomy depending on their design and controls."
+    },
+    {
+      "q": "Can AJUPY build custom AI agents?",
+      "a": "The website says AJUPY develops custom AI agents for customer support, sales automation, business intelligence, workflow management, HR operations, data analysis and industry-specific use cases."
+    },
+    {
+      "q": "Which industries does AJUPY serve?",
+      "a": "The website lists manufacturing, healthcare, education, retail, e-commerce, finance, fashion, real estate, logistics, marketing, technology companies and other sectors."
+    },
+    {
+      "q": "How do I get started?",
+      "a": "Contact AJUPY to discuss your requirements so the team can recommend a suitable AI, Agentic AI, Enterprise AI or automation solution."
+    },
+    {
+      "q": "How can I contact AJUPY?",
+      "a": "The pricing page lists info@ajupy.com and +91 62034 95282. You can also use the contact page at https://ajupy.com/contact/."
+    }
+  ],
+  "important_answering_rules": [
+    "Answer questions about AJUPY using only the supplied knowledge base context.",
+    "If the requested information is not in the knowledge base, say you do not have confirmed information and offer the official contact details.",
+    "Do not invent pricing, discounts, delivery timelines, guarantees, integrations, product availability, technical specifications or contractual terms.",
+    "Pricing is copied from a public pricing page and may change. Describe it as currently published website pricing, not a binding quote; advise confirmation with the AJUPY team.",
+    "Do not claim that a listed service is already implemented for a particular customer.",
+    "Do not collect passwords, API keys, payment-card data or other secrets.",
+    "For medical, financial, legal or other high-impact topics, do not provide professional advice; explain only AJUPY's listed service scope and direct the user to qualified professionals where appropriate.",
+    "Do not perform actions such as booking, payment, calling or submitting a form unless a dedicated approved integration is added."
+  ],
+  "sources": [
+    {
+      "title": "AJUPY homepage",
+      "url": "https://ajupy.com/"
+    },
+    {
+      "title": "About AJUPY AI",
+      "url": "https://ajupy.com/about/"
+    },
+    {
+      "title": "AJUPY AI services",
+      "url": "https://ajupy.com/ajupy-ai-services-agentic-ai-generative-ai-automation/"
+    },
+    {
+      "title": "AJUPY AI pricing plans",
+      "url": "https://ajupy.com/ajupy-ai-pricing-plans-generative-agentic-ai-for-enterprises/"
+    },
+    {
+      "title": "Contact & SOW intake",
+      "url": "https://ajupy.com/contact/"
+    }
+  ],
+  "last_reviewed": "2026-12-01",
+  "note": "Initial knowledge base drafted from publicly visible AJUPY website pages. Confirm all commercial, operational and policy details with AJUPY before production use."
+}
